@@ -1,0 +1,95 @@
+{
+  "records": [
+    {
+      "id": "1",
+      "name": "Sahan Perera",
+      "type": "loan",
+      "amount": "25000",
+      "category": "Laptop Loan",
+      "purpose": "Buying a laptop",
+      "date": "2025-05-20",
+      "dueDate": "2025-06-20",
+      "status": "pending",
+      "phone": "0712345678",
+      "tags": "friend, office"
+    },
+    {
+      "id": "2",
+      "name": "Kavindu Thuraka",
+      "type": "loan",
+      "amount": "48000",
+      "category": "Motorcycle Loan",
+      "purpose": "Bike repair",
+      "date": "2025-05-18",
+      "dueDate": "2025-07-18",
+      "status": "partial",
+      "phone": "0723456789",
+      "tags": "family"
+    },
+    {
+      "id": "3",
+      "name": "Nimesh Silva",
+      "type": "loan",
+      "amount": "15500",
+      "category": "Personal Loan",
+      "purpose": "Medical expenses",
+      "date": "2025-05-15",
+      "dueDate": "2025-06-15",
+      "status": "pending",
+      "phone": "0734567890",
+      "tags": "friend"
+    },
+    {
+      "id": "4",
+      "name": "Manoj Dissanayake",
+      "type": "loan",
+      "amount": "10000",
+      "category": "Monthly Advance",
+      "purpose": "Salary advance",
+      "date": "2025-05-12",
+      "dueDate": "2025-05-30",
+      "status": "paid",
+      "phone": "0745678901",
+      "tags": "office"
+    },
+    {
+      "id": "5",
+      "name": "Hasini Rathnayake",
+      "type": "loan",
+      "amount": "8750",
+      "category": "Tuition Fee",
+      "purpose": "Tuition payment",
+      "date": "2025-05-10",
+      "dueDate": "2025-06-10",
+      "status": "paid",
+      "phone": "0756789012",
+      "tags": "family"
+    },
+    {
+      "id": "6",
+      "name": "Anuradha Bandara",
+      "type": "loan",
+      "amount": "22000",
+      "category": "Business Loan",
+      "purpose": "Shop renovation",
+      "date": "2025-05-08",
+      "dueDate": "2025-08-08",
+      "status": "partial",
+      "phone": "0767890123",
+      "tags": "business"
+    },
+    {
+      "id": "7",
+      "name": "Tharindu Perera",
+      "type": "loan",
+      "amount": "6500",
+      "category": "Travel Advance",
+      "purpose": "Office trip",
+      "date": "2025-05-05",
+      "dueDate": "2025-05-25",
+      "status": "paid",
+      "phone": "0778901234",
+      "tags": "office"
+    }
+  ]
+}
