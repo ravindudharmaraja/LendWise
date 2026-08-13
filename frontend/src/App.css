@@ -1,0 +1,26 @@
+.app {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  margin: auto;
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 80px;
+}
+
+.content {
+  margin-top: -32px;
+  position: relative;
+  z-index: 2;
+  padding: 0 10px 20px;
+}
+
+@media (min-width: 700px) {
+  body {
+    background: #e8edef;
+  }
+  .app {
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+  }
+}
