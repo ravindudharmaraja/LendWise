@@ -1,0 +1,117 @@
+-- Create database
+CREATE DATABASE IF NOT EXISTS lendwise_saas;
+USE lendwise_saas;
+
+-- Users table
+CREATE TABLE users (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    full_name VARCHAR(100) NOT NULL,
+    phone VARCHAR(20),
+    avatar_url VARCHAR(500),
+    email_verified BOOLEAN DEFAULT FALSE,
+    subscription_tier ENUM('free', 'basic', 'premium', 'enterprise') DEFAULT 'free',
+    subscription_end_date DATETIME,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_email (email)
+);
+
+-- User profiles (extended settings)
+CREATE TABLE user_profiles (
+    user_id INT PRIMARY KEY,
+    company_name VARCHAR(200),
+    timezone VARCHAR(50) DEFAULT 'UTC',
+    currency VARCHAR(10) DEFAULT 'LKR',
+    notification_preferences JSON,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- Records (loans/payments/expenses)
+CREATE TABLE records (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    record_type ENUM('loan', 'payment', 'expense') NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    phone VARCHAR(20),
+    category VARCHAR(50),
+    purpose TEXT,
+    amount DECIMAL(15, 2) NOT NULL,
+    currency VARCHAR(10) DEFAULT 'LKR',
+    status ENUM('pending', 'partial', 'paid') DEFAULT 'pending',
+    date DATE NOT NULL,
+    due_date DATE,
+    reminder_date DATETIME,
+    tags JSON,
+    notes TEXT,
+    attachments JSON,
+    is_active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    INDEX idx_user_status (user_id, status),
+    INDEX idx_user_date (user_id, date)
+);
+
+-- Payments (tracking payments received/made)
+CREATE TABLE payments (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    record_id INT NOT NULL,
+    user_id INT NOT NULL,
+    amount DECIMAL(15, 2) NOT NULL,
+    payment_date DATE NOT NULL,
+    payment_method ENUM('cash', 'bank_transfer', 'card', 'mobile_money', 'other') DEFAULT 'cash',
+    reference VARCHAR(100),
+    notes TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (record_id) REFERENCES records(id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    INDEX idx_record (record_id)
+);
+
+-- Reminders
+CREATE TABLE reminders (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    record_id INT NOT NULL,
+    user_id INT NOT NULL,
+    reminder_date DATETIME NOT NULL,
+    status ENUM('pending', 'sent', 'dismissed') DEFAULT 'pending',
+    message TEXT,
+    sent_at DATETIME,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (record_id) REFERENCES records(id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    INDEX idx_reminder_date (reminder_date, status)
+);
+
+-- Activity logs
+CREATE TABLE activity_logs (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    action VARCHAR(50) NOT NULL,
+    entity_type VARCHAR(50),
+    entity_id INT,
+    details JSON,
+    ip_address VARCHAR(45),
+    user_agent TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    INDEX idx_user_action (user_id, action),
+    INDEX idx_created_at (created_at)
+);
+
+-- Audit logs (for compliance)
+CREATE TABLE audit_logs (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT,
+    action VARCHAR(100) NOT NULL,
+    table_name VARCHAR(50),
+    record_id INT,
+    old_data JSON,
+    new_data JSON,
+    ip_address VARCHAR(45),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_user_audit (user_id),
+    INDEX idx_created_audit (created_at)
+);
